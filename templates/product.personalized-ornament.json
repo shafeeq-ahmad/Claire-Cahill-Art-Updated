@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "main": {
@@ -16,6 +25,7 @@
             "slideshow_mobile_controls_style": "dots",
             "thumbnail_position": "right",
             "thumbnail_width": 44,
+            "thumbnail_radius": 0,
             "aspect_ratio": "adapt",
             "constrain_to_viewport": true,
             "media_fit": "contain",
@@ -62,7 +72,6 @@
               "type": "group",
               "name": "Header",
               "settings": {
-                "open_in_new_tab": false,
                 "content_direction": "column",
                 "vertical_on_mobile": true,
                 "horizontal_alignment": "flex-start",
@@ -90,6 +99,9 @@
                 "overlay_color": "#00000026",
                 "overlay_style": "solid",
                 "gradient_direction": "to top",
+                "link": "",
+                "open_in_new_tab": false,
+                "placeholder": "",
                 "padding-block-start": 0,
                 "padding-block-end": 0,
                 "padding-inline-start": 0,
@@ -175,11 +187,20 @@
               },
               "blocks": {}
             },
+            "custom_liquid_personalization": {
+              "type": "custom-liquid",
+              "name": "Personalization",
+              "settings": {
+                "custom_liquid": "{%- liquid\n  assign is_required = false\n  if product.handle == 'the-sanctuary-gold-leaf-cross-ceramic-ornament-christian-keepsake-gift'\n    assign is_required = false\n    assign example = ''\n    assign help = 'Enter the name, date or short message to print beneath the cross. We print exactly what you type, so please check the spelling.'\n  else\n    assign example = ''\n    assign help = 'Type up to 2 short lines to print beneath the dove, or leave empty for the dove on its own. We print exactly what you type, so please check spelling and dates.'\n  endif\n  assign form_id = 'BuyButtons-ProductForm-' | append: section.id\n  assign field_id = 'Personalization-' | append: section.id\n-%}\n<product-custom-property-component class=\"personalization-field\">\n  <p class=\"__heading\">\n    <label for=\"{{ field_id }}\">\n      Personalization {% if is_required %}(required){% else %}(optional){% endif %}\n    </label>\n  </p>\n  <div class=\"__field\">\n    <div class=\"__input-wrapper\">\n      <textarea\n        ref=\"textInput\"\n        on:input=\"/handleInput\"\n        id=\"{{ field_id }}\"\n        name=\"properties[Personalization]\"\n        class=\"field__input custom-property__input\"\n        form=\"{{ form_id }}\"\n        rows=\"2\"\n        maxlength=\"40\"\n        placeholder=\"{{ example | escape }}\"\n        aria-describedby=\"{{ field_id }}-help\"\n        {% if is_required %}\n          required aria-required=\"true\"\n        {% endif %}\n      ></textarea>\n      <span\n        ref=\"characterCount\"\n        class=\"__character-label __character-count\"\n        data-template=\"{{ 'content.product_custom_property_character_count' | t: used_chars: '[current]', max_chars: '[max]' }}\"\n        aria-hidden=\"true\"\n      >\n        {{- 'content.product_custom_property_character_count' | t: used_chars: 0, max_chars: 40 -}}\n      </span>\n    </div>\n  </div>\n  <p\n    id=\"{{ field_id }}-help\"\n    class=\"__description\"\n    style=\"margin-block: var(--padding-sm) 0;\"\n  >\n    {{ help }}\n  </p>\n</product-custom-property-component>\n\n<script\n  src=\"{{ 'product-custom-property.js' | asset_url }}\"\n  type=\"module\"\n  fetchpriority=\"low\"\n></script>\n\n{%- if is_required -%}\n  <script>\n    (() => {\n      const formId = {{ form_id | json }};\n      const fieldId = {{ field_id | json }};\n      const message = 'Please enter the name or message to print on your ornament.';\n\n      // Runs before the theme's Add to cart handler (main button and sticky bar), so an empty\n      // or spaces-only box fails the browser's own validation and the cursor jumps to it.\n      // getAttribute('id') is used because the form's hidden \"id\" input shadows form.id.\n      document.addEventListener(\n        'click',\n        (event) => {\n          const button = event.target.closest('[type=\"submit\"]');\n          const box = document.getElementById(fieldId);\n          if (!button || !box || button.form?.getAttribute('id') !== formId) return;\n          box.setCustomValidity(box.value.trim() ? '' : message);\n        },\n        true\n      );\n\n      document.addEventListener('input', (event) => {\n        if (event.target.id === fieldId) event.target.setCustomValidity('');\n      });\n    })();\n  </script>\n{%- endif -%}"
+              },
+              "blocks": {}
+            },
             "buy_buttons_eYQEYi": {
               "type": "buy-buttons",
               "settings": {
                 "stacking": true,
                 "show_pickup_availability": false,
+                "gift_card_form": true,
                 "padding-block-start": 0,
                 "padding-block-end": 0,
                 "padding-inline-start": 0,
@@ -202,10 +223,10 @@
                 },
                 "accelerated-checkout": {
                   "type": "accelerated-checkout",
+                  "disabled": true,
                   "static": true,
                   "settings": {},
-                  "blocks": {},
-                  "disabled": true
+                  "blocks": {}
                 }
               },
               "block_order": []
@@ -235,14 +256,6 @@
                 "padding-inline-end": 0
               },
               "blocks": {}
-            },
-            "custom_liquid_personalization": {
-              "type": "custom-liquid",
-              "name": "Personalization",
-              "settings": {
-                "custom_liquid": "{%- liquid\n  assign is_required = false\n  if product.handle == 'the-sanctuary-gold-leaf-cross-ceramic-ornament-christian-keepsake-gift'\n    assign is_required = true\n    assign example = 'Emma Grace · Baptized 2026'\n    assign help = 'Enter the name, date or short message to print beneath the cross. We print exactly what you type, so please check the spelling.'\n  else\n    assign example = 'In Loving Memory · James · 1948–2026'\n    assign help = 'Type up to 2 short lines to print beneath the dove, or leave empty for the dove on its own. We print exactly what you type, so please check spelling and dates.'\n  endif\n  assign form_id = 'BuyButtons-ProductForm-' | append: section.id\n  assign field_id = 'Personalization-' | append: section.id\n-%}\n<product-custom-property-component class=\"personalization-field\">\n  <p class=\"__heading\">\n    <label for=\"{{ field_id }}\">\n      Personalization {% if is_required %}(required){% else %}(optional){% endif %}\n    </label>\n  </p>\n  <div class=\"__field\">\n    <div class=\"__input-wrapper\">\n      <textarea\n        ref=\"textInput\"\n        on:input=\"/handleInput\"\n        id=\"{{ field_id }}\"\n        name=\"properties[Personalization]\"\n        class=\"field__input custom-property__input\"\n        form=\"{{ form_id }}\"\n        rows=\"2\"\n        maxlength=\"40\"\n        placeholder=\"{{ example | escape }}\"\n        aria-describedby=\"{{ field_id }}-help\"\n        {% if is_required %}\n          required aria-required=\"true\"\n        {% endif %}\n      ></textarea>\n      <span\n        ref=\"characterCount\"\n        class=\"__character-label __character-count\"\n        data-template=\"{{ 'content.product_custom_property_character_count' | t: used_chars: '[current]', max_chars: '[max]' }}\"\n        aria-hidden=\"true\"\n      >\n        {{- 'content.product_custom_property_character_count' | t: used_chars: 0, max_chars: 40 -}}\n      </span>\n    </div>\n  </div>\n  <p\n    id=\"{{ field_id }}-help\"\n    class=\"__description\"\n    style=\"margin-block: var(--padding-sm) 0;\"\n  >\n    {{ help }}\n  </p>\n</product-custom-property-component>\n\n<script\n  src=\"{{ 'product-custom-property.js' | asset_url }}\"\n  type=\"module\"\n  fetchpriority=\"low\"\n></script>\n\n{%- if is_required -%}\n  <script>\n    (() => {\n      const formId = {{ form_id | json }};\n      const fieldId = {{ field_id | json }};\n      const message = 'Please enter the name or message to print on your ornament.';\n\n      // Runs before the theme's Add to cart handler (main button and sticky bar), so an empty\n      // or spaces-only box fails the browser's own validation and the cursor jumps to it.\n      // getAttribute('id') is used because the form's hidden \"id\" input shadows form.id.\n      document.addEventListener(\n        'click',\n        (event) => {\n          const button = event.target.closest('[type=\"submit\"]');\n          const box = document.getElementById(fieldId);\n          if (!button || !box || button.form?.getAttribute('id') !== formId) return;\n          box.setCustomValidity(box.value.trim() ? '' : message);\n        },\n        true\n      );\n\n      document.addEventListener('input', (event) => {\n        if (event.target.id === fieldId) event.target.setCustomValidity('');\n      });\n    })();\n  </script>\n{%- endif -%}"
-              },
-              "blocks": {}
             }
           },
           "block_order": [
@@ -261,6 +274,7 @@
         "equal_columns": false,
         "limit_details_width": false,
         "gap": 48,
+        "enable_sticky_add_to_cart": true,
         "color_scheme": "",
         "padding-block-start": 0,
         "padding-block-end": 0
